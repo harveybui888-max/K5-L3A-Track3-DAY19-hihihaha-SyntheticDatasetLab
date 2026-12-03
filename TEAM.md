@@ -44,3 +44,11 @@ Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: veri
 ### Bằng chứng
 
 Đường dẫn file hoặc mã commit. Một lệnh hoặc một lần chạy người khác tính lại được (số sinh, số giữ, số loại). Phần chưa chạy: ghi đúng tình trạng trong mục này và trong README.
+
+## BuiQuangHuy-2A202603469
+
+Chạy red team verifier, vá chuẩn hóa số và soát tay 10 mẫu kept cùng 10 mẫu rejected. Bảng trước/sau nằm trong [README](README.md) và kết quả soát từng dòng nằm trong [REVIEW.md](REVIEW.md).
+
+Chạy `python -X utf8 redteam.py`, `python -m pytest -q` và `python audit.py --check-only` để kiểm tra lại. Chưa sinh lại bằng model sau bản vá và chưa thử trên bản scan hóa đơn thật.
+
+Nhóm có dùng AI coding assistant

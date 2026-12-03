@@ -1,4 +1,4 @@
-"""Recheck every record against the frozen environment and raw source bytes."""
+"""Recheck every record against the current environment and raw source bytes."""
 import argparse
 import hashlib
 import json
@@ -11,6 +11,7 @@ def main():
     p.add_argument('--n', type=int, default=40)
     p.add_argument('--k', type=int, default=4)
     p.add_argument('--data-dir', default='data')
+    p.add_argument('--check-only', action='store_true', help='verify without modifying audit.json')
     a = p.parse_args()
     root = Path(a.data_dir)
     lines = (root/'runs.jsonl').read_bytes().splitlines(keepends=True)
@@ -36,7 +37,8 @@ def main():
               'env_sha256':hashlib.sha256(Path(env.__file__).read_bytes()).hexdigest(),
               'runs_sha256':hashlib.sha256((root/'runs.jsonl').read_bytes()).hexdigest(),
               'partition_preserves_bytes':True,'all_raw_outputs_reverified':True}
-    (root/'audit.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    if not a.check_only:
+        (root/'audit.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,indent=2))
 
 if __name__=='__main__':

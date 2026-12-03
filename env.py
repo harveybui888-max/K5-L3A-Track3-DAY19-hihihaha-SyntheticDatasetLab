@@ -15,6 +15,7 @@ Quy tắc chấm (ghi rõ trong README):
   * Extra keys trong output: bỏ qua, nhưng ghi vào reason.
   * Parse JSON thất bại -> FAIL với reason "json_error: ...", fields_correct "0/5".
   * Số dạng bool (true/false) hoặc 0.1 thay cho 10% -> FAIL (quyết định có chủ ý).
+  * Số có phần lẻ hoặc không hữu hạn -> FAIL; không làm tròn.
 
 KNOB độ khó (chỉnh ở đây, không đụng file khác):
   * Quá dễ: bật _NOISE_OFF hoặc rút gọn _DATE_FORMATS.
@@ -25,6 +26,7 @@ import json
 import random
 import re
 from datetime import datetime
+from decimal import Decimal, InvalidOperation
 
 # 5 trường model phải trích xuất. Giữ nguyên thứ tự và tên.
 FIELDS = ["invoice_no", "date", "buyer", "vat_rate", "total"]
@@ -206,7 +208,9 @@ def _norm_number(v):
     if isinstance(v, int):
         return v
     if isinstance(v, float):
-        return int(round(v))
+        return v if v.is_integer() else None
+    if isinstance(v, Decimal):
+        return v if v.is_finite() and v == v.to_integral_value() else None
     if isinstance(v, str):
         s = v.strip().lower().replace("đ", "").replace("vnd", "")
         s = s.replace("%", "").replace("vat", "").strip()
@@ -218,9 +222,10 @@ def _norm_number(v):
             return int(s)
         except ValueError:
             try:
-                return int(round(float(s)))
-            except ValueError:
+                number = Decimal(s)
+            except InvalidOperation:
                 return None
+            return _norm_number(number)
     return None
 
 
