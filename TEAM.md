@@ -25,7 +25,7 @@ Vai do nhóm tự chia theo hai phần của lab:
 | --: | --------- | ---- | --- |
 |   1 |           |      |     |
 |   2 |           |      |     |
-|   3 |           |      |     |
+|   3 | Bùi Quang Huy | 2A202603469 | Red team verifier, soát dataset và README |
 
 ## Cá nhân
 
@@ -47,8 +47,16 @@ Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: veri
 
 ## BuiQuangHuy-2A202603469
 
-Chạy red team verifier, vá chuẩn hóa số và soát tay 10 mẫu kept cùng 10 mẫu rejected. Bảng trước/sau nằm trong [README](README.md) và kết quả soát từng dòng nằm trong [REVIEW.md](REVIEW.md).
+### Phần việc phụ trách
 
-Chạy `python -X utf8 redteam.py`, `python -m pytest -q` và `python audit.py --check-only` để kiểm tra lại. Chưa sinh lại bằng model sau bản vá và chưa thử trên bản scan hóa đơn thật.
+Chạy red team cho verifier, soát tay dataset của Đạt và trình bày kết quả trong README.
+
+### Đóng góp cụ thể
+
+Verifier ban đầu cho qua hai ca có phần lẻ do làm tròn tổng tiền và VAT. Sửa kiểm tra giá trị nguyên trong `env.py`. Sau vá cả tám đòn đều bị bắt, ba ca hợp lệ vẫn PASS. Đối chiếu 10 mẫu kept và 10 mẫu rejected, mỗi tập chọn từ 10 seed khác nhau. Reason khớp với nội dung ở cả 20 mẫu.
 
 Nhóm có dùng AI coding assistant
+
+### Bằng chứng
+
+Bảng trước và sau vá, lệnh tái lập và số liệu sinh từ stats của Đạt có trong [README](README.md). Lý do giữ hoặc loại từng mẫu nằm trong [REVIEW.md](REVIEW.md). Đã chấm lại output lưu từ bộ chính và pilot, đồng thời kiểm tra lại toàn bộ số liệu bằng `python stats.py --check-only` cho từng tập. Chưa sinh lại bằng model sau bản vá và chưa thử trên bản scan hóa đơn thật.

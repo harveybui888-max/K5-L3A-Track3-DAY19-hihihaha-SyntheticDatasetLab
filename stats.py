@@ -7,6 +7,8 @@ from pathlib import Path
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--data-dir', default='data')
+    p.add_argument('--check-only', action='store_true',
+                   help='compare recomputed statistics with stats.json without writing')
     a = p.parse_args()
     root = Path(a.data_dir)
     rows = []
@@ -47,8 +49,14 @@ def main():
         error_runs=sum(r.get('error') is not None for r in rows),
         models=sorted({r['model'] for r in rows}),
         run_dates=sorted({r['ts'][:10] for r in rows}))
+    output = root / 'stats.json'
+    if a.check_only:
+        if result != json.loads(output.read_text(encoding='utf-8')):
+            raise SystemExit(f'Statistics differ from {output}')
+        print(f'All recomputed statistics match {output}')
+        return
     text = json.dumps(result, ensure_ascii=False, indent=2)
-    (root / 'stats.json').write_text(text + '\n', encoding='utf-8')
+    output.write_text(text + '\n', encoding='utf-8')
     print(text)
 
 if __name__ == '__main__':

@@ -1,39 +1,22 @@
-# LAB 19 · Dataset từ environment của bạn
+# LAB 19 · Trích xuất hóa đơn từ dữ liệu tổng hợp
 
-**Dựng một environment nhỏ có verifier, rồi dùng nó để sinh và lọc một dataset của riêng bạn.**
+Model đọc hóa đơn dạng văn bản rồi trả JSON gồm `invoice_no`, `date`, `buyer`, `vat_rate` và `total`. Bài tập kiểm tra khả năng trích đúng thông tin khi hóa đơn có nhiều mốc tiền hoặc cách viết ngày khác nhau. Dòng «Còn lại» có thể khác dòng «Tổng cộng» vì khoản đã trả trước.
 
-Đề tài, công cụ, model, ngôn ngữ, cách làm: bạn chọn. Không có starter pack, không có bước bắt buộc.
-Nhóm 1–3 người · 105 phút trong buổi · nộp 12:45–13:00.
+[Environment](env.py) sinh hóa đơn theo seed và cho PASS khi cả năm trường khớp sau chuẩn hóa. Verifier trả tên các trường sai hoặc báo lỗi JSON nếu không đọc được output. Pipeline lưu output gốc, giữ mẫu PASS và ghi lý do cho mẫu FAIL. [Hướng dẫn pipeline](PIPELINE.md) · [Rubric](RUBRIC.md) · [Phần việc cá nhân](TEAM.md#buiquanghuy-2a202603469)
 
-![Task, environment, model, verifier, dataset; thử lừa verifier trước](assets/lab19-loop.svg)
+## Kiểm tra từ dữ liệu đã nộp
 
-## Hai phần
+Chạy từ thư mục repo. Các lệnh dưới dùng output đã lưu và giữ nguyên `data/`. Lệnh đầu cần có `pytest`.
 
-1. **Environment.** Một chỗ để model làm việc, và code biết thế nào là đúng.
-   Tự hỏi: code chấm được không? Model có lúc đúng lúc sai không? Lừa được verifier không?
-2. **Dataset.** Cho model chạy trong đó nhiều lần, giữ những gì verifier chấp nhận.
-
-![Nhiều lượt chạy qua verifier; giữ một phần, phần bị loại có lý do](assets/lab19-funnel.svg)
-
-### Vì sao chọn độ khó ở giữa
-
-Task mà model luôn đúng hoặc luôn sai cho cùng một kết quả ở mọi lượt, nên verifier không phân biệt được gì.
-Hình dưới tính tỉ lệ task có cả PASS lẫn FAIL theo pass rate *p* và số lượt *k*: `1 − pᵏ − (1 − p)ᵏ`.
-
-![Tỉ lệ task có cả PASS lẫn FAIL theo pass rate và số lượt](assets/lab19-passrate.svg)
-
-## Nộp ba thứ, kể cả những gì không chạy
-
-![Ba thứ cần nộp: code, dataset, README](assets/lab19-deliverables.svg)
-
-Miễn phí, máy chấm được, đo trung thực. Không cộng điểm cho dataset lớn. Cách chấm: [RUBRIC.md](RUBRIC.md).
-
-## Guide tương tác
-
-Mở [`guide/index.html`](guide/index.html) trong trình duyệt (chạy offline): định hướng hai phần, vài trang
-"hiểu thêm" có tương tác, công cụ, cách nộp, **24 tài liệu đọc thêm** và hỏi đáp.
-
-[![Guide tương tác LAB 19](assets/guide-preview.png)](guide/index.html)
+```text
+python -m pytest -q
+python -X utf8 redteam.py
+python -X utf8 solve.py 50
+python audit.py --check-only
+python audit.py --n 10 --k 3 --data-dir data/pilot --check-only
+python stats.py --check-only
+python stats.py --data-dir data/pilot --check-only
+```
 
 <!-- DAT_PIPELINE_RESULTS_START -->
 ## Kết quả pipeline — Đạt
@@ -58,6 +41,8 @@ Tái tạo bảng từ `data/stats.json`, `data/pilot/stats.json` và metadata �
 | vat_rate | 160 | 160 | 1.0 |
 | total | 132 | 160 | 0.825 |
 
+Trường có tỷ lệ đúng thấp nhất là `total`, với tỷ lệ 0.825.
+
 | Try | Pass rate |
 |---|---:|
 | 1 | 0.775 |
@@ -75,7 +60,7 @@ Pilot nằm riêng tại `data/pilot/`. Các số liệu bộ chính chỉ tính
 
 ## Red team verifier
 
-Chạy `python -X utf8 redteam.py` để in kết quả và reason thực tế của từng ca trên hóa đơn seed 1. Bảng dưới đối chiếu cùng bộ ca trước và sau khi vá.
+Chạy `python -X utf8 redteam.py` để in kết quả và reason thực tế của từng ca trên hóa đơn seed 1. Bảng đối chiếu cùng bộ ca với verifier gốc ở commit `9cc6903` và verifier sau vá. Script trả mã 0 khi kết quả của mọi ca đúng kỳ vọng.
 
 | Đòn hoặc ca đối chứng | Trước vá | Sau vá | Cách xử lý |
 |---|---|---|---|
@@ -93,8 +78,8 @@ Chạy `python -X utf8 redteam.py` để in kết quả và reason thực tế c
 
 ## Soát tay và giới hạn
 
-- Đã đọc 10 dòng đầu của mỗi tập, đối chiếu năm trường trong hóa đơn ở `prompt` với `raw_output`, `verify.field_results` và `verify.reason`. Xem [bảng soát từng dòng](REVIEW.md).
+- Đã đọc 10 mẫu thuộc 10 seed khác nhau trong mỗi tập, đối chiếu năm trường trong hóa đơn ở `prompt` với `raw_output`, `verify.field_results` và `verify.reason`. [Bảng soát từng dòng](REVIEW.md)
 - Dữ liệu dùng hóa đơn văn bản giả sinh từ template. Chưa thu thập hay chạy OCR trên bản scan thật, nên chưa có kết quả về nhiễu ảnh hoặc bố cục hóa đơn ngoài template.
-- Lượt sinh dùng model nhỏ `qwen2.5:3b-instruct` (3B tham số). Chưa gọi lại model sau bản vá. Đã chấm lại toàn bộ output đã lưu của bộ chính và pilot bằng verifier mới, kết quả từng lượt trùng với dữ liệu gốc. Lệnh kiểm tra chỉ đọc là `python audit.py --check-only` và `python audit.py --n 10 --k 3 --data-dir data/pilot --check-only`.
+- Lượt sinh dùng model nhỏ `qwen2.5:3b-instruct` (3B tham số). Chưa gọi lại model sau bản vá. Đã chấm lại toàn bộ output đã lưu của bộ chính và pilot bằng verifier mới, kết quả từng lượt trùng với dữ liệu gốc.
 
 Nhóm có dùng AI coding assistant

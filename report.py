@@ -49,6 +49,14 @@ def main():
     ]
     for name, value in stats['pass_rate_by_field'].items():
         section.append(f"| {name} | {value['correct']} | {value['observations']} | {value['rate']} |")
+    scored_fields = {
+        name: value['rate'] for name, value in stats['pass_rate_by_field'].items()
+        if value['rate'] is not None
+    }
+    if scored_fields:
+        lowest = min(scored_fields.values())
+        names = ', '.join(f'`{name}`' for name, rate in scored_fields.items() if rate == lowest)
+        section += ['', f'Trường có tỷ lệ đúng thấp nhất là {names}, với tỷ lệ {lowest}.']
     section += ['', '| Try | Pass rate |', '|---|---:|']
     section += [f'| {t} | {rate} |' for t, rate in stats['pass_rate_by_try'].items()]
     section += ['',
