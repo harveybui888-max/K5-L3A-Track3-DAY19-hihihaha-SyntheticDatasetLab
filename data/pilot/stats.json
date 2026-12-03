@@ -1,0 +1,61 @@
+{
+  "task_count": 10,
+  "runs": 30,
+  "passed": 23,
+  "failed": 7,
+  "pass_rate": 0.7666666666666667,
+  "pass_rate_by_task": {
+    "0": 1.0,
+    "1": 0.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 1.0,
+    "5": 1.0,
+    "6": 1.0,
+    "7": 0.6666666666666666,
+    "8": 1.0,
+    "9": 0.0
+  },
+  "field_accuracy_from_fields_correct": 0.9133333333333333,
+  "pass_rate_by_field": {
+    "invoice_no": {
+      "correct": 29,
+      "observations": 30,
+      "rate": 0.9666666666666667
+    },
+    "date": {
+      "correct": 29,
+      "observations": 30,
+      "rate": 0.9666666666666667
+    },
+    "buyer": {
+      "correct": 27,
+      "observations": 30,
+      "rate": 0.9
+    },
+    "vat_rate": {
+      "correct": 29,
+      "observations": 30,
+      "rate": 0.9666666666666667
+    },
+    "total": {
+      "correct": 23,
+      "observations": 30,
+      "rate": 0.7666666666666667
+    }
+  },
+  "pass_rate_by_try": {
+    "1": 0.7,
+    "2": 0.8,
+    "3": 0.8
+  },
+  "tasks_with_pass_and_fail": 1,
+  "tasks_all_fail": 2,
+  "error_runs": 1,
+  "models": [
+    "qwen2.5:3b-instruct"
+  ],
+  "run_dates": [
+    "2026-12-03"
+  ]
+}
