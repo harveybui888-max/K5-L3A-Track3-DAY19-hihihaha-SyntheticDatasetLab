@@ -25,6 +25,7 @@ python generate.py --n 40 --k 4
 python filter.py
 python stats.py
 python audit.py --n 40 --k 4
+python report.py
 ```
 
 Generator tạo file mới, từ chối ghi đè file đã có để tránh trộn thí nghiệm.

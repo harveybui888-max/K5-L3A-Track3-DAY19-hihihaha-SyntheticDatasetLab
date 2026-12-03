@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "name": "qwen2.5:3b-instruct",
+      "model": "qwen2.5:3b-instruct",
+      "modified_at": "2026-12-03T12:44:01.7044221+07:00",
+      "size": 1929912432,
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    }
+  ],
+  "ollama_version": "0.40.19",
+  "temperature": 0.7,
+  "timeout_s": 120,
+  "endpoint": "http://localhost:11434/v1/chat/completions",
+  "env_sha256": "c90ce87d06fcdc10aaba6f83abe5ab18fc2cfc8f3f12faae8d277be429a3e012",
+  "run_dates": [
+    "2026-12-03"
+  ],
+  "prompt_source": "generate.py:INSTRUCTION",
+  "pilot_included_in_production": false
+}
